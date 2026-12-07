@@ -6,7 +6,7 @@
 <title>German Kotik selected works</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Azeret+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
   /* Colours and font follow the portfolio home page (germankotik.com): dark, Inter. */
   :root {
@@ -33,8 +33,42 @@
   a { color: inherit; }
   button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
+  /* Site header — same markup and rules as the portfolio home page (germankotik.com). */
+  .header-wrap { padding: 0 40px; }
+  .header {
+    display: flex; align-items: center; justify-content: space-between;
+    width: 100%; max-width: 1388px; margin: 0 auto; padding: 24px 0;
+  }
+  .header__logo {
+    font-family: 'Azeret Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-weight: 500; font-size: 24px; color: var(--muted); white-space: pre; line-height: 1.1;
+    transition: color 180ms ease;
+  }
+  .header__home { text-decoration: none; color: inherit; display: inline-block; }
+  .header__home:hover .header__logo { color: var(--ink); }
+  .ceye, .cmouth { position: relative; display: inline-block; }
+  .ceye-off, .cmouth-off { position: absolute; left: 0; top: 0; opacity: 0; }
+  .header__home:hover .ceye-on, .header__home:hover .cmouth-on { opacity: 0; }
+  .header__home:hover .ceye-off, .header__home:hover .cmouth-off { opacity: 1; }
+  .header__nav { display: flex; gap: 24px; font-size: 24px; line-height: 1.5; }
+  .header__nav a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .header__nav a:last-child { margin-right: 8px; }
+  .header__nav a:hover {
+    text-decoration-color: transparent;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 6' preserveAspectRatio='none'%3E%3Cpath d='M0 3 Q 3 0.5 6 3 T 12 3' stroke='white' fill='none' stroke-width='1' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: repeat-x; background-size: 12px 6px; background-position: 0 100%;
+    animation: waveSlide 900ms linear infinite;
+  }
+  @keyframes waveSlide { from { background-position-x: 0; } to { background-position-x: 12px; } }
+  @media (max-width: 880px) {
+    .header { flex-direction: column; align-items: flex-start; justify-content: center; gap: 24px; }
+    .header__logo { font-size: 20px; }
+    .header__nav { font-size: 20px; flex-shrink: 0; }
+    .header__nav a:last-child { margin-right: 0; }
+  }
+
   /* Landing */
-  .page { max-width: 1180px; margin: 0 auto; padding: 56px 32px 80px; }
+  .page { max-width: 1180px; margin: 0 auto; padding: 32px 32px 80px; }
   .intro h1 { margin: 0; font-size: 30px; line-height: 1.2; letter-spacing: -.02em; }
   .lead { margin: 12px 0 0; max-width: 640px; color: var(--soft); font-size: 17px; line-height: 1.5; }
   .section { margin-top: 48px; }
@@ -88,11 +122,23 @@
 </head>
 <body>
 
+<div class="header-wrap">
+  <header class="header">
+    <a class="header__home" href="../" aria-label="Home"><div class="header__logo"> /\_/\
+( <span class="ceye"><span class="ceye-on">o</span><span class="ceye-off">^</span></span>.<span class="ceye"><span class="ceye-on">o</span><span class="ceye-off">^</span></span> )
+ &gt; <span class="cmouth"><span class="cmouth-on">^</span><span class="cmouth-off">v</span></span> &lt;</div></a>
+    <nav class="header__nav">
+      <a href="https://calendar.app.google/5XBZF4kABmV5fFpU9" target="_blank" rel="noopener noreferrer">book a call</a>
+      <a href="https://docs.google.com/document/d/1rXkFqlwE1R_FuX-OUPUzALSHGevdBNgfqrFF4s8PbLs/edit?usp=sharing" target="_blank" rel="noopener noreferrer">cv</a>
+    </nav>
+  </header>
+</div>
+
 <div class="page">
-  <header class="intro">
+  <div class="intro">
     <h1>German Kotik selected works</h1>
     <p class="lead">Product designer at Selzy for the past four years. These are the tasks I found most interesting to work on.</p>
-  </header>
+  </div>
   <main>
     <section class="section">
       <h2>Figma designs</h2>

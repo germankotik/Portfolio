@@ -4,23 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>German Kotik selected works</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+  /* Colours and font follow the portfolio home page (germankotik.com): dark, Inter. */
   :root {
-    --bg: #f5f4f7;
-    --surface: #ffffff;
-    --ink: #191d3a;
-    --muted: #6e6a7c;
-    --line: #e4e1ea;
-    --accent: #4d2a8a;
-    --accent-soft: #efeaf7;
+    --bg: #0b0b0d;
+    --surface: #151518;
+    --ink: #ffffff;
+    --soft: rgba(255, 255, 255, 0.7);
+    --muted: rgba(255, 255, 255, 0.5);
+    --line: rgba(255, 255, 255, 0.1);
+    --line-strong: rgba(255, 255, 255, 0.28);
+    --accent: #ffffff;
     --radius: 14px;
+    color-scheme: dark;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
   body {
     background: var(--bg);
     color: var(--ink);
-    font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+    font: 15px/1.5 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
   button { font: inherit; color: inherit; cursor: pointer; }
@@ -30,7 +36,7 @@
   /* Landing */
   .page { max-width: 1180px; margin: 0 auto; padding: 56px 32px 80px; }
   .intro h1 { margin: 0; font-size: 30px; line-height: 1.2; letter-spacing: -.02em; }
-  .lead { margin: 12px 0 0; max-width: 640px; color: #45425a; font-size: 17px; line-height: 1.5; }
+  .lead { margin: 12px 0 0; max-width: 640px; color: var(--soft); font-size: 17px; line-height: 1.5; }
   .section { margin-top: 48px; }
   .section h2 { margin: 0 0 16px; font-size: 22px; line-height: 1.3; letter-spacing: -.01em; }
   .ext {
@@ -39,43 +45,44 @@
     font-weight: 600; font-size: 15px; text-decoration: none;
     transition: box-shadow .15s, border-color .15s;
   }
-  .ext:hover { border-color: #d3cee0; box-shadow: 0 4px 14px rgba(25, 29, 58, .08); }
+  .ext:hover { border-color: var(--line-strong); }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 24px; }
   .card {
     display: flex; flex-direction: column; text-align: left; padding: 0;
     background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
     overflow: hidden; transition: box-shadow .15s, transform .15s, border-color .15s;
   }
-  .card:hover { box-shadow: 0 10px 28px rgba(25, 29, 58, .10); border-color: #d3cee0; transform: translateY(-2px); }
-  .thumb { width: 100%; aspect-ratio: 16 / 10; background: #ebe9f0; border-bottom: 1px solid var(--line); overflow: hidden; }
+  .card:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+  .thumb { width: 100%; aspect-ratio: 16 / 10; background: #1c1c20; border-bottom: 1px solid var(--line); overflow: hidden; }
   .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
   .body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-  .title { margin: 0; font-size: 18px; line-height: 1.3; font-weight: 650; letter-spacing: -.01em; }
-  .summary { margin: 0; color: #45425a; font-size: 14px; }
+  .title { margin: 0; font-size: 18px; line-height: 1.3; font-weight: 600; letter-spacing: -.01em; }
+  .summary { margin: 0; color: var(--soft); font-size: 14px; }
   .try { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
   .try b { color: var(--ink); font-weight: 600; }
   .foot { margin-top: 40px; color: var(--muted); font-size: 13px; }
 
   /* Viewer */
-  .viewer { position: fixed; inset: 0; z-index: 20; background: #fff; display: none; flex-direction: column; }
+  .viewer { position: fixed; inset: 0; z-index: 20; background: var(--bg); display: none; flex-direction: column; }
   .viewer.on { display: flex; }
   .vbar {
     display: flex; align-items: center; gap: 8px; padding: 8px 12px;
-    background: var(--ink); color: #f1eff6; flex-wrap: nowrap; min-height: 48px;
+    background: var(--bg); color: var(--ink); flex-wrap: nowrap; min-height: 48px;
+    border-bottom: 1px solid var(--line);
   }
   .vbtn {
-    border: 1px solid #3b3f5c; background: #2a2e4a; color: #f1eff6;
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink);
     border-radius: 8px; padding: 5px 11px; text-decoration: none; white-space: nowrap; font-size: 13px;
   }
-  .vbtn:hover { background: #363a58; }
+  .vbtn:hover { border-color: var(--line-strong); }
   .vnav { display: flex; gap: 2px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; padding: 0 4px; }
   .vnav::-webkit-scrollbar { display: none; }
   .vnav button {
-    border: 0; background: transparent; color: #b9b6c9; border-radius: 8px;
+    border: 0; background: transparent; color: var(--muted); border-radius: 8px;
     padding: 6px 10px; white-space: nowrap; font-size: 13px;
   }
-  .vnav button:hover { color: #fff; background: #2a2e4a; }
-  .vnav button[aria-current="true"] { color: #fff; background: #4a3f7a; }
+  .vnav button:hover { color: var(--ink); background: rgba(255, 255, 255, 0.06); }
+  .vnav button[aria-current="true"] { color: var(--ink); background: rgba(255, 255, 255, 0.14); }
   .viewer iframe { flex: 1; width: 100%; border: 0; background: #fff; }
 </style>
 </head>

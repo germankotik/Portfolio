@@ -59,16 +59,25 @@
     background-repeat: repeat-x; background-size: 12px 6px; background-position: 0 100%;
     animation: waveSlide 900ms linear infinite;
   }
+  .footer {
+    display: flex; align-items: center; justify-content: center;
+    width: 100%; max-width: 1388px; margin: 0 auto; padding: 24px 0; height: 132px;
+  }
+  .footer__icons { display: flex; gap: 24px; align-items: center; }
+  .footer__icons a { color: #858586; display: inline-flex; transition: color 180ms ease; }
+  .footer__icons a:hover { color: #fff; }
+  .footer__icons svg { width: 32px; height: 32px; }
   @keyframes waveSlide { from { background-position-x: 0; } to { background-position-x: 12px; } }
   @media (max-width: 880px) {
     .header { flex-direction: column; align-items: flex-start; justify-content: center; gap: 24px; }
+    .footer { flex-direction: column; align-items: flex-start; gap: 32px; padding: 32px 0 48px; height: auto; }
     .header__logo { font-size: 20px; }
     .header__nav { font-size: 20px; flex-shrink: 0; }
     .header__nav a:last-child { margin-right: 0; }
   }
 
   /* Landing */
-  .page { max-width: 1180px; margin: 0 auto; padding: 32px 32px 80px; }
+  .page { max-width: 1180px; margin: 0 auto; padding: 32px 32px 56px; }
   .intro h1 { margin: 0; font-size: 30px; line-height: 1.2; letter-spacing: -.02em; }
   .lead { margin: 12px 0 0; max-width: 640px; color: var(--soft); font-size: 17px; line-height: 1.5; }
   .section { margin-top: 48px; }
@@ -94,7 +103,6 @@
   .summary { margin: 0; color: var(--soft); font-size: 14px; }
   .try { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
   .try b { color: var(--ink); font-weight: 600; }
-  .foot { margin-top: 40px; color: var(--muted); font-size: 13px; }
 
   /* Viewer */
   .viewer { position: fixed; inset: 0; z-index: 20; background: var(--bg); display: none; flex-direction: column; }
@@ -152,7 +160,16 @@
       <div class="grid" id="grid"></div>
     </section>
   </main>
-  <p class="foot">Mock data only. Best viewed on a desktop screen, 1280 px or wider.</p>
+</div>
+
+<div class="header-wrap">
+  <footer class="footer">
+    <div class="footer__icons">
+    <a href="https://www.linkedin.com/in/germankotik/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 11v5"/><path d="M8 8v.01"/><path d="M12 16v-5"/><path d="M16 16v-3a2 2 0 0 0 -4 0"/></svg></a>
+    <a href="https://t.me/germangatito" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l-4 4l6 6l4 -16l-18 7l4 2l2 6l3 -4"/></svg></a>
+    <a href="mailto:hardrockcoffehouse@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z"/><path d="M3 7l9 6l9 -6"/></svg></a>
+  </div>
+  </footer>
 </div>
 
 <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Prototype viewer">
